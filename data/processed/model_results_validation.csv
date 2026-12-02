@@ -1,0 +1,6 @@
+model,MAE,RMSE,better_than_baseline_%
+Baseline: tomorrow = today,45.4,61.8,0.0
+Baseline: 7-day average,63.1,86.9,-39.0
+Linear Regression,44.1,58.3,2.9
+Random Forest,48.5,62.6,-6.8
+LightGBM,49.8,64.0,-9.7

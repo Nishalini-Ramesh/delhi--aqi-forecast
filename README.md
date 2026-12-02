@@ -30,5 +30,23 @@ Delhi's air quality is among the worst in the world in winter. This project buil
 - 713 of 2,556 days had no usable AQI (no data, or fewer than 18 hourly readings). Missing days per year: 2017: 327 (the station started on 17 October), 2018: 128, 2019: 45, 2020: 65, 2021: 60, 2022: 29, 2023: 59. The longest gap is 50 days.
 - AQI is capped at 500, so very bad days look the same
 
-## Next steps
-Baseline model, LightGBM, time-based validation, SHAP explanations, prediction intervals, Streamlit app.
+## Week 2: first models (validation year 2022)
+Train 2017-2021, validate 2022, test 2023 (test set not used yet).
+
+| Model | MAE | RMSE | MAE vs "tomorrow = today" |
+| --- | --- | --- | --- |
+| Baseline: tomorrow = today | 45.4 | 61.8 | - |
+| Baseline: 7-day average | 63.1 | 86.9 | 39.0% worse |
+| **Linear Regression** | **44.1** | **58.3** | **2.9% better** |
+| Random Forest | 48.5 | 62.6 | 6.8% worse |
+| LightGBM | 49.8 | 64.0 | 9.7% worse |
+
+Linear Regression is the best model so far. It improves MAE by 2.9% and RMSE by 5.7% over the "tomorrow = today" baseline. Its errors are largest in September (71 AQI points) and May (59), and smallest in July (18).
+
+![Actual vs predicted](images/06_actual_vs_predicted.png)
+
+### What I learned
+- "Tomorrow = today" is a strong baseline because air quality changes slowly from day to day.
+- The tree models (Random Forest, LightGBM) did not beat it. With only about 900 training days they could not learn more than the simple rule.
+- In the Random Forest, today's AQI accounts for about 80% of the feature importance, followed by the 7-day average and rain. The models mostly follow today's value, and weather adds only a little so far.
+- The 2.9% gain is small and was measured on 267 days, so I treat it as a first result and not as proof.
