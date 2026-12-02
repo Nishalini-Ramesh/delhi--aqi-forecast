@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+firms_key.txt
+data/raw/fires_north_india_2017_2023.csv
