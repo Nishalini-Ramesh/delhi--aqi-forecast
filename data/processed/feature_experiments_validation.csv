@@ -1,0 +1,13 @@
+features,model,MAE,RMSE,better_than_baseline_%
+A: base (14),Linear Regression,44.1,58.3,2.9
+A: base (14),Random Forest,48.5,62.6,-6.8
+A: base (14),LightGBM,49.8,64.0,-9.7
+B: base + tomorrow weather (19),Linear Regression,40.6,54.4,10.6
+B: base + tomorrow weather (19),Random Forest,43.7,57.4,3.7
+B: base + tomorrow weather (19),LightGBM,42.8,56.5,5.7
+C: base + history (21),Linear Regression,43.5,56.9,4.2
+C: base + history (21),Random Forest,47.9,61.9,-5.5
+C: base + history (21),LightGBM,48.6,63.2,-7.0
+D: base + tomorrow + history (26),Linear Regression,39.6,52.8,12.8
+D: base + tomorrow + history (26),Random Forest,43.3,56.9,4.6
+D: base + tomorrow + history (26),LightGBM,42.3,55.1,6.8
