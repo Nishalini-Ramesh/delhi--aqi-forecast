@@ -50,3 +50,45 @@ Linear Regression is the best model so far. It improves MAE by 2.9% and RMSE by 
 - The tree models (Random Forest, LightGBM) did not beat it. With only about 900 training days they could not learn more than the simple rule.
 - In the Random Forest, today's AQI accounts for about 80% of the feature importance, followed by the 7-day average and rain. The models mostly follow today's value, and weather adds only a little so far.
 - The 2.9% gain is small and was measured on 267 days, so I treat it as a first result and not as proof.
+
+## Week 2: feature tests, tuning and model choice (validation year 2022)
+Train 2017-2021, validate 2022, test 2023 (test set not used yet). Baseline = "tomorrow's AQI equals today's" (MAE 45.4, RMSE 61.8).
+
+### Which inputs help? (MAE, lower is better)
+| Model | A: base (14) | B: + tomorrow's weather (19) | C: + history (21) | D: + both (26) |
+| --- | --- | --- | --- | --- |
+| Linear Regression | 44.1 | 40.6 | 43.5 | **39.6** |
+| Random Forest | 48.5 | 43.7 | 47.9 | 43.3 |
+| LightGBM | 49.8 | 42.8 | 48.6 | 42.3 |
+
+### Final comparison (feature set D, tuned with time-series cross-validation)
+| Model | MAE | RMSE | MAE vs baseline |
+| --- | --- | --- | --- |
+| Baseline: tomorrow = today | 45.4 | 61.8 | - |
+| **Linear Regression** | **39.6** | **52.8** | **12.8% better** |
+| Ridge (tuned) | 39.7 | 52.9 | 12.6% better |
+| LightGBM (tuned) | 42.4 | 55.6 | 6.6% better |
+
+The best model beats the baseline on 61.4% of days.
+
+### Important: two scenarios
+- **With perfect knowledge of tomorrow's weather** (feature set D): 12.8% better than the baseline. This is an upper limit, because it uses the weather that actually happened, as if the forecast were perfect.
+- **With no future information** (feature set C): 4.2% better (MAE 43.5). This is the safe, deployable number.
+- A real weather forecast would land between the two.
+
+### By season (best model vs baseline, MAE)
+| Season | Model | Baseline |
+| --- | --- | --- |
+| Winter (Dec-Feb) | 36.0 | 46.7 |
+| Summer (Mar-Jun) | 41.1 | 49.3 |
+| Monsoon (Jul-Sep) | 44.0 | 44.5 |
+| Post-monsoon (Oct-Nov) | 36.6 | 34.5 |
+
+### What I learned
+- About two-thirds of the improvement comes from tomorrow's weather. History features add a smaller gain.
+- Tuning gave no real gain: with about 900 training days, a simple linear model works as well as tuned models.
+- The model is clearly better in winter and summer, but slightly worse than the baseline in Oct-Nov, which I will investigate next.
+- Results come from one validation year, so the final test on 2023 will be the real check.
+
+## Next steps
+SHAP explanations, a closer look at Oct-Nov errors, a forecast-error stress test, prediction intervals, one final test on 2023, a Streamlit app.

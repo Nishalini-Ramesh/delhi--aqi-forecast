@@ -1,0 +1,32 @@
+{
+  "model": "Linear Regression (untuned)",
+  "features": [
+    "AQI",
+    "temperature",
+    "humidity",
+    "wind_speed",
+    "rain",
+    "pressure",
+    "fire_count",
+    "diwali_window",
+    "AQI_yesterday",
+    "AQI_2days_ago",
+    "AQI_avg_7d",
+    "fire_sum_3d",
+    "month_sin",
+    "month_cos",
+    "temperature_tomorrow",
+    "humidity_tomorrow",
+    "wind_speed_tomorrow",
+    "rain_tomorrow",
+    "pressure_tomorrow",
+    "AQI_change",
+    "AQI_avg_3d",
+    "AQI_max_7d",
+    "AQI_std_7d",
+    "wind_avg_3d",
+    "rain_sum_3d",
+    "is_weekend"
+  ],
+  "target": "target_AQI_tomorrow"
+}
