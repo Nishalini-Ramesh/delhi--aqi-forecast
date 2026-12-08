@@ -69,3 +69,20 @@ chart = alt.Chart(chart_data).mark_line(point=True).encode(
     y=alt.Y("AQI:Q", title="AQI", scale=alt.Scale(domain=[0, 500])),
 )
 st.altair_chart(chart, use_container_width=True)
+
+st.divider()
+st.subheader("How good is it? Final test on 2023")
+st.write("The models were fitted on 2017 to 2022 and tested once on 2023, which they had never seen. "
+         "The baseline is the simple guess \"tomorrow = today\".")
+results = pd.read_csv("data/processed/final_test_results.csv")
+st.dataframe(results, hide_index=True, use_container_width=True)
+st.image("images/15_final_test_2023.png", caption="2023 final test: actual vs predicted")
+
+st.subheader("Limitations")
+st.markdown(
+    "- The app replays past days of 2023. It does not fetch live data.\n"
+    "- Model D assumes tomorrow's weather is known exactly. With realistic forecast errors, Model C is the safer choice.\n"
+    "- In Oct to Nov (post-monsoon) the models are slightly worse than the baseline.\n"
+    "- The 90% ranges are wide (about ±78 AQI points). Predictions are estimates, not exact values.\n"
+    "- Results are for one station (Anand Vihar) and only the days of 2023 with enough hourly readings (229 days)."
+)
