@@ -92,3 +92,48 @@ The best model beats the baseline on 61.4% of days.
 
 ## Next steps
 SHAP explanations, a closer look at Oct-Nov errors, a forecast-error stress test, prediction intervals, one final test on 2023, a Streamlit app.
+
+## Explaining the model (SHAP)
+On the 2022 validation model, the biggest drivers were temperature (28.3%), tomorrow's temperature (20.1%), today's AQI (8.9%) and humidity (5.8%). Fire counts contributed under 1%.
+Temperature probably works as a stand-in for the season, because AQI follows a yearly cycle. SHAP shows what the model uses, not what causes pollution.
+
+## Error analysis
+The largest errors were on 5 Oct 2022 (AQI fell by 225) and 11 Oct 2022 (rose by 206). The hourly data for both days is complete, so these are real sudden swings, not data errors. Post-monsoon (Oct to Nov) is the hardest season for every model I tried.
+
+## Stress test: what if tomorrow's weather forecast is wrong?
+Model D uses tomorrow's weather. I added random errors to that weather to simulate a real forecast. The first version of Model D lost its advantage at an error of about 1.9 °C in temperature and 4 % in humidity.
+This led me to the end-of-day features below.
+
+## Key improvement: end-of-day AQI features
+The daily average hides what happens late in the day. On 11 Oct 2022 the daily average was 89, but readings climbed to 277 by 11 pm, and the next day averaged 295.
+I added the average of the last 6 hours and the last hour of each day. The rule to adopt them was set before looking at the results: adopt only if the no-future-information model improved from MAE 43.5 to 42.5 or lower on 2022. It reached 37.2.
+
+## Final test on 2023 (run once)
+Models were fitted on 2017 to 2022 and tested once on 2023 (229 days with enough hourly data).
+
+| Scenario | MAE | RMSE | Better than baseline |
+|---|---|---|---|
+| Baseline: tomorrow = today | 48.5 | 64.0 | 0% |
+| Model C: no future information | 36.3 | 48.3 | 25.2% |
+| Model D: perfect weather forecast | 33.9 | 46.2 | 30.1% |
+| Model D, forecast error level 0.1 | 34.2 | 46.5 | 29.5% |
+| Model D, forecast error level 0.25 | 36.2 | 48.7 | 25.4% |
+
+Model C needs no weather forecast, so it is the main model. Model D adds only a small gain, and that gain disappears at a realistic forecast error.
+
+## Prediction ranges
+90% ranges come from out-of-fold errors on the training years. On 2023 they covered 91.7% (Model C) and 92.1% (Model D) of days. They are wide (about ±78 AQI points).
+
+## Limitations
+- One station (Anand Vihar), and only days with at least 18 hourly readings.
+- Model D assumes a perfect weather forecast. Model C is the practical model.
+- Post-monsoon (Oct to Nov) is slightly worse than the baseline (MAE 32.1 vs 31.3 in 2023).
+- Results are from one test year.
+- The app replays 2023. It does not fetch live data.
+
+## Run it
+```
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
+Live app: <paste your Streamlit link here>
